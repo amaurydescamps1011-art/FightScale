@@ -16,7 +16,7 @@ SORTIE = 'site'
 DESCR = {
  'agence.html': ('index.html', "Mon Club Combat | L’agence qui remplit votre salle",
    "De nouveaux adhérents garantis chaque mois pour votre salle de sports de combat, payés au "
-   "résultat : une infrastructure autonome, propulsée par l’IA, de la pub jusqu’à l’inscription."),
+   "résultat : une infrastructure gérée par des spécialistes et propulsée par l’IA, de la pub jusqu’à l’inscription."),
  'confidentialite.html': ('confidentialite.html', "Politique de confidentialité | Mon Club Combat",
    "Ce que Mon Club Combat enregistre, pourquoi, qui y a accès et combien de temps."),
  'conditions.html': ('conditions.html', "Conditions d’utilisation | Mon Club Combat",
