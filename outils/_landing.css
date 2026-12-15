@@ -180,6 +180,16 @@
   .lp-ec-rappel i svg{width:15px; height:15px}
   .lp-ec-rappel b{display:block; font-size:11px; font-weight:800; line-height:1.2}
   .lp-ec-rappel span{display:block; font-size:9.5px; color:#8A857C; line-height:1.2}
+  /* le rappel WhatsApp (nouvelle offre, 15/12/2026) */
+  .lp-ecran-wa{gap:9px; background:#EFEAE2}
+  .lp-ec-wa-etat{display:flex !important; align-items:center; gap:4px; color:#1F8F55 !important}
+  .lp-ec-wa-etat i{display:inline-grid}
+  .lp-ec-wa-etat svg{width:10px; height:10px; stroke-width:2.4}
+  .lp-ec-jour{align-self:center; padding:3px 9px; border-radius:6px; background:#fff; font-size:9px; font-weight:700; color:#6B675E}
+  .lp-ec-bulle{position:relative; align-self:flex-start; max-width:88%; padding:7px 9px 14px; border-radius:2px 9px 9px 9px; background:#fff;
+    font-size:10px; line-height:1.45; color:#16160F; box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .lp-ec-bulle span{position:absolute; right:7px; bottom:3px; font-size:8px; color:#8A857C}
+  .lp-ec-bulle-moi{align-self:flex-end; border-radius:9px 2px 9px 9px; background:#D9FDD3; padding-right:34px}
   /* la legende sous chaque telephone */
   .lp-clip-etiq{font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase}
 
@@ -287,7 +297,8 @@
   .lp-boudin:nth-child(3){--r:-.8deg; --r2:.9deg; --d:6.8s}
   .lp-boudin:nth-child(4){--r:1.3deg; --r2:-.2deg; --d:5.8s}
   .lp-boudin:nth-child(5){--r:-.6deg; --r2:.8deg; --d:6.4s}
-  .lp-boudin{position:relative; overflow:hidden; isolation:isolate; transform:rotate(var(--r)); width:calc(100% - var(--i) * 14%); min-height:92px; box-sizing:border-box;
+  .lp-boudin:nth-child(6){--r:1deg; --r2:-.6deg; --d:5.9s}
+  .lp-boudin{position:relative; overflow:hidden; isolation:isolate; transform:rotate(var(--r)); width:calc(100% - var(--i) * 10%); min-height:92px; box-sizing:border-box;
     display:flex; align-items:center; justify-content:center; gap:16px; padding:14px 30px; border-radius:999px; color:#fff;
     background:linear-gradient(180deg, #FF6F7C 0%, var(--sq-core) 50%, var(--sq-700) 100%);
     box-shadow:inset 0 2px 0 rgba(255,255,255,.5), inset 0 -12px 20px rgba(110,0,14,.32), 0 20px 36px -18px rgba(190,20,40,.7)}
@@ -661,7 +672,7 @@
     .lp-toit{padding-bottom:64px}
     .lp-entonnoir{margin-top:30px}
     .lp-boudins{gap:9px}
-    .lp-boudin{width:calc(100% - var(--i) * 9%); min-height:72px; gap:11px; padding:11px 18px 11px 12px}
+    .lp-boudin{width:calc(100% - var(--i) * 6%); min-height:72px; gap:11px; padding:11px 18px 11px 12px}
     .lp-boudin-ico{width:36px; height:36px}
     .lp-boudin-ico svg{width:18px; height:18px}
     .lp-boudin-txt b{font-size:15px}
