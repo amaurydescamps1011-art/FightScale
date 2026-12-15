@@ -315,6 +315,9 @@
   .lp-boudin-ico svg{width:22px; height:22px; stroke-width:1.9}
   .lp-boudin-txt{display:flex; flex-direction:column; gap:2px; min-width:0}
   .lp-boudin-txt b{font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.2}
+  .lp-boudin-ico{position:relative}
+  .lp-badge-ia{position:absolute; right:-9px; top:-6px; padding:1px 6px; border-radius:999px; background:#fff; color:var(--sq-core);
+    font-style:normal; font-size:10px; font-weight:800; letter-spacing:.04em; line-height:1.4; box-shadow:0 2px 6px rgba(0,0,0,.18)}
   .lp-boudin-txt span{font-size:14px; font-weight:500; line-height:1.35; opacity:.9}
   /* l'entree, puis le tangage (le second prend la main une fois l'entree finie) */
   .lp-entonnoir.in .lp-boudin{animation:lp-boudin-entre .8s cubic-bezier(.2,.9,.3,1.25) both, lp-tangue var(--d) ease-in-out infinite alternate;
@@ -677,6 +680,7 @@
     .lp-boudin-ico svg{width:18px; height:18px}
     .lp-boudin-txt b{font-size:15px}
     .lp-boudin-txt span{font-size:12px}
+    .lp-badge-ia{font-size:8.5px; padding:0 5px; right:-8px; top:-5px}
     .lp-toit .lp-plus{margin-top:14px}
     .lp-toit .lp-cta{margin-top:22px}
     /* les resultats */
