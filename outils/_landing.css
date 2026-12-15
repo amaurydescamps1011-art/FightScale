@@ -470,7 +470,8 @@
   /* la question prend le focus a chaque ecran (lecteurs d'ecran) : pas d'anneau autour d'un texte */
   .lp-rdv-q:focus, .lp-rdv-succes-t:focus{outline:none}
   /* une fois confirme, le titre d'invitation et son sous-titre s'effacent */
-  .lp-rdv.est-fini .lp-rdv-titre, .lp-rdv.est-fini .lp-rdv-sous{display:none}
+  .lp-rdv-note{margin-top:10px; padding:8px 12px; border-radius:10px; background:#FFF3F4; border:1px solid rgba(236,22,46,.18); font-size:13px; line-height:1.45; color:#3D3B34; font-weight:500}
+  .lp-rdv.est-fini .lp-rdv-titre, .lp-rdv.est-fini .lp-rdv-sous, .lp-rdv.est-fini .lp-rdv-note{display:none}
   .lp-rdv-form{display:grid; gap:12px; margin-top:14px}
   .lp-rdv-2{display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp-rdv-piege{position:absolute; left:-9999px; top:0; width:1px; height:1px; overflow:hidden; opacity:0}
