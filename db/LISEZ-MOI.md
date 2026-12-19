@@ -41,7 +41,7 @@ Les comptes eux-mêmes vivent dans `auth.users`, qui appartient à Supabase.
 
 ## La vue `annuaire`, et pourquoi elle existe
 
-Amaury, 23/09/2026 : **sur une fiche gratuite, il n'y a aucun moyen de contacter
+23/09/2026 : **sur une fiche gratuite, il n'y a aucun moyen de contacter
 la salle.** Les coordonnées sont le paywall, c'est ce qui fait passer un club au Pro.
 
 Les cacher dans la page ne suffirait pas : le site lit la base directement avec une
@@ -73,7 +73,7 @@ Une seule chose : `club.offre`. Deux verrous autour d'elle.
 
 ## Une séance d'essai tombe sur un cours
 
-Règle d'Amaury du 23/09/2026. Le club saisit son planning sur sa fiche, dans
+Règle du fondateur du 23/09/2026. Le club saisit son planning sur sa fiche, dans
 `club.cours` : une liste d'objets `{ id, jour, de, a, quoi, niveau }`, où `jour` va
 de 0 (lundi) à 6 et où `id` est tiré au sort par le formulaire, une fois pour
 toutes. C'est cet `id` qu'une demande désigne, et pas un numéro de ligne : le club

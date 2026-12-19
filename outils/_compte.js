@@ -1,9 +1,9 @@
 /* ---- la fenetre de creation de l'espace club ----
    Presente sur toutes les pages. Tout element portant data-compte l'ouvre :
    boutons de l'accueil, des pages d'annuaire, de la recherche, de la fiche.
-   Le bouton du bandeau aussi, depuis le 24/09/2026 (Amaury : « ca doit envoyer
+   Le bouton du bandeau aussi, depuis le 24/09/2026 (le fondateur : « ca doit envoyer
    directement le pop-up pour creer un compte et ensuite ca ouvrira l'espace
-   club »). Amaury, le meme jour, une heure plus tard : « quand il a clique sur
+   club »). le fondateur, le meme jour, une heure plus tard : « quand il a clique sur
    referencer, ca le met directement sur la page Espace Pro Ma fiche », et
    « ca renvoie tout le temps sur le dashboard, meme quand ca ne fait pas sens ».
    D'ou une seule regle, destination() : tant que la fiche n'est pas envoyee
@@ -61,7 +61,7 @@
   }
 
   /* Le nom de la salle peut arriver dans le lien (?nom=Fight Club Lille) :
-     l'outil d'envoi de la campagne e-mail le met pour chaque club (Amaury,
+     l'outil d'envoi de la campagne e-mail le met pour chaque club (le fondateur,
      28/09/2026). On le garde le temps de la visite, et la fenetre l'affiche deja
      rempli. Rien n'est pose si le gerant a commence a ecrire. */
   var CLE_NOM = 'mcc_nom_salle';
@@ -273,7 +273,7 @@
   });
 
   /* ---------- le compte dans le bandeau ----------
-     Amaury, 23/09/2026 : « je veux que ca cree un vrai compte. Ca ouvre une
+     23/09/2026 : « je veux que ca cree un vrai compte. Ca ouvre une
      nouvelle page ou il y a un vrai profil de compte (...) pas que ca ouvre une
      page fichue sale et qu'apres il ne puisse plus rien faire ». Un compte qui
      n'apparait nulle part n'est pas un compte : des qu'une session est ouverte,
@@ -305,7 +305,7 @@
     return '<span class="cpt-pastille" aria-hidden="true">' + (n > 9 ? '9+' : n) + '</span>';
   }
 
-  /* Amaury, 23/09/2026 : « une fois connecte (...) il faudrait qu'on ait qu'un
+  /* 23/09/2026 : « une fois connecte (...) il faudrait qu'on ait qu'un
      clic et acceder a mon espace club. Et il n'y a pas tous ces trucs -- mon
      compte, back-office, modifier ma fiche -- quand on est dans l'espace B2C. »
 

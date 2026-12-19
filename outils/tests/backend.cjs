@@ -55,7 +55,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   };
 
   // ---------- 1. creation du compte depuis l'accueil ----------
-  // Amaury, 24/09/2026 : « Referencer ma salle » mene a la page Referencer votre
+  // 24/09/2026 : « Referencer ma salle » mene a la page Referencer votre
   // salle, et c'est son bouton qui ouvre la fenetre de creation.
   await aller('index.html');
   ok('l\'accueil mene a la page Referencer',
@@ -68,7 +68,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   await pg.fill('#k-mail', 'contact@ouragan.fr');
   await pg.fill('#k-mdp', 'motdepasse1');
   await pg.click('#fen-envoi');
-  /* Amaury, 24/09/2026 : « Referencer » mene droit a Ma fiche, pas au tableau de bord */
+  /* 24/09/2026 : « Referencer » mene droit a Ma fiche, pas au tableau de bord */
   await pg.waitForURL(/referencer\.html/, { timeout: 5000 });
   await pg.waitForTimeout(600);
   ok('on arrive sur Ma fiche', /referencer\.html/.test(pg.url()), true);
@@ -90,7 +90,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   await pg.fill('#c-ville', 'Marseille');
   await pg.fill('#c-cp', '13004');
   await pg.fill('#c-mot', 'Une salle de boxe au cœur de Marseille.');
-  await pg.fill('#c-contact', 'Amaury');
+  await pg.fill('#c-contact', 'le fondateur');
   await pg.fill('#c-tel', '06 12 34 56 78');
   await pg.fill('#c-mail', 'contact@ouragan.fr');
   await pg.check('input[name="disciplines"][value="Boxe anglaise"]');
@@ -131,7 +131,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   ok('le statut est lisible', await pg.textContent('#esp-statut'), 'En vérification');
   /* Le tableau de bord parait meme a vide : quatre tuiles a zero, qui disent
      pourquoi. Un espace qui ne montre rien avant la premiere demande ne sert
-     a rien -- c'est ce que reprochait Amaury le 23/09/2026. */
+     a rien -- c'est ce que reprochait le fondateur le 23/09/2026. */
   ok('le tableau de bord est la', await pg.isVisible('#esp-chiffres-bloc'), true);
   ok('avec ses quatre tuiles', await pg.locator('#esp-kpi li').count(), 4);
   ok('aucune demande pour l\'instant',
@@ -326,7 +326,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
      /39 € par mois/.test(await pg.textContent('#esp-formule-note')), true);
 
   // ---------- 6 ter. le Pro : grise et ferme, pas cache ----------
-  /* Amaury, 23/09/2026 : « ne pas barrer les espaces auxquels il n'a pas acces,
+  /* 23/09/2026 : « ne pas barrer les espaces auxquels il n'a pas acces,
      mais les mettre en grise ». Un club gratuit doit donc voir les sections du
      Pro, fermees, et pouvoir les ouvrir. */
   ok('le club gratuit voit ce que le Pro ouvre',
@@ -424,7 +424,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   await garde();
 
   // ---------- 7. le bandeau public, une fois connecte ----------
-  /* Amaury, 23/09/2026 : « il faudrait qu'on ait qu'un clic et acceder a mon
+  /* 23/09/2026 : « il faudrait qu'on ait qu'un clic et acceder a mon
      espace club. Et il n'y a pas tous ces trucs -- mon compte, back-office,
      modifier ma fiche -- quand on est dans l'espace B2C. » */
   await aller('index.html');
@@ -468,7 +468,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
      await pg.locator('.cpt-rond .cpt-pastille').count(), 0);
 
   // ---------- 7 ter. la coque de l'espace pro ----------
-  /* Amaury, 23/09/2026 : « ca doit etre comme un logiciel, avec sur le cote :
+  /* 23/09/2026 : « ca doit etre comme un logiciel, avec sur le cote :
      l'espace club, modifie ma fiche, mon compte, back-office (...) il peut
      naviguer entre les differents espaces comme ca. » */
   await aller('espace-club.html');
@@ -482,7 +482,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
      await pg.evaluate(() => Array.from(document.querySelectorAll('#pro-liens a, .pro-liens a'))
        .filter(a => a.offsetParent !== null).map(a => a.getAttribute('href'))),
      ['espace-club.html', 'referencer.html', 'acquisition.html', 'admin.html']);
-  /* Amaury, 24/09/2026 : le compte en haut a droite, et plus de « Se deconnecter »
+  /* 24/09/2026 : le compte en haut a droite, et plus de « Se deconnecter »
      au pied du rail (il y clignotait a chaque changement de page) */
   ok('la deconnexion a quitte le rail', await pg.locator('#pro-rail .pro-quitter').count(), 0);
   ok('le menu du compte est ferme', await pg.isVisible('#pro-cpt-menu'), false);
@@ -561,7 +561,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   ok('le planning aussi', faits.some(f => /2 cours au planning/.test(f)), true);
   ok('le palier est dit', /Formule gratuite/.test(await pg.textContent('#mc-offre')), true);
 
-  await pg.fill('#mc-nom', 'Amaury Descamps');
+  await pg.fill('#mc-nom', 'le fondateur ');
   await pg.fill('#mc-tel', '06 11 22 33 44');
   await pg.fill('#mc-fonction', 'Gérant');
   await pg.click('#mc-envoi');
@@ -569,12 +569,12 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   ok('le profil est enregistre', await pg.isVisible('#mc-fait'), true);
   const prof = await pg.evaluate(() => window.__FAUX__.profil[0]);
   ok('et il l\'est en base', [prof.nom, prof.tel, prof.fonction],
-     ['Amaury Descamps', '06 11 22 33 44', 'Gérant']);
+     ['le fondateur ', '06 11 22 33 44', 'Gérant']);
 
   // il survit a la navigation : c'est tout l'objet de la table
   await aller('mon-compte.html');
   await pg.waitForTimeout(600);
-  ok('il est relu au retour sur la page', await pg.inputValue('#mc-nom'), 'Amaury Descamps');
+  ok('il est relu au retour sur la page', await pg.inputValue('#mc-nom'), 'le fondateur ');
   /* « Mon compte » est une page de l'espace pro : elle porte le rail, pas le
      bandeau public. C'est la tete de la coque qui nomme la salle. */
   ok('la coque pro nomme la salle', await pg.textContent('#pro-salle'), 'Team Ouragan Boxe');
@@ -623,7 +623,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
   await pg.waitForURL(/espace-club\.html/, { timeout: 5000 });
   ok('la connexion mene a l\'espace club', /espace-club\.html/.test(pg.url()), true);
 
-  /* Amaury, 23/09/2026 : en cherchant le reglage de la confirmation il a eteint
+  /* 23/09/2026 : en cherchant le reglage de la confirmation il a eteint
      le fournisseur e-mail, et Supabase a repondu « Email signups are disabled »,
      en anglais, dans la fenetre. Ces messages-la se traduisent. */
   ok('un fournisseur e-mail eteint se dit en francais',
@@ -660,7 +660,7 @@ const FAUX = fs.readFileSync(path.join(D, '_faux_sb.js'), 'utf8');
      await pg.evaluate(() => window.__FAUX__.contact_acquisition.length), 0);
   await pg.fill('#a-club', 'Team Ouragan Boxe');
   await pg.fill('#a-ville', 'Marseille');
-  await pg.fill('#a-nom', 'Amaury');
+  await pg.fill('#a-nom', 'le fondateur');
   await pg.fill('#a-mail', 'contact@ouragan.fr');
   await pg.click('#a-envoi');
   await pg.waitForTimeout(400);

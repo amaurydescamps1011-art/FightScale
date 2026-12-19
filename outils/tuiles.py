@@ -24,7 +24,7 @@ GEO_DIR = os.path.join(ICI, '..', 'geo')
 # porte que ce qui sert a le fabriquer. Les chemins ecrits dans les pages restent
 # relatifs a la racine, seuls les acces disque passent par DEPOT.
 DEPOT = os.path.join(ICI, '..')
-PHOTOS = 'photos'                      # ou Amaury depose ses photos de villes
+PHOTOS = 'photos'                      # ou le fondateur depose ses photos de villes
 EXT_PHOTO = ('.jpg', '.jpeg', '.png', '.webp', '.avif')
 COMMUNES = os.path.join(GEO_DIR, 'communes-simpl.geojson')
 

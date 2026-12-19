@@ -78,7 +78,7 @@
       return ville ? s[2] === ville : s[5].indexOf(discipline) >= 0;
     });
     if (!lot.length) return;
-    /* Mise en avant des abonnes (Amaury, 23/09/2026) : les clubs Pro en tete,
+    /* Mise en avant des abonnes (23/09/2026) : les clubs Pro en tete,
        chaque groupe restant classe par nom. Toutes ces salles sont dans la meme
        ville ou la meme discipline, donc l'ordre n'enleve rien a personne. */
     lot.sort(function (a, b){

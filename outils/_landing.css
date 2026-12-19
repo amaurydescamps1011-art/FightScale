@@ -108,7 +108,7 @@
   .lp-chapo{max-width:640px; margin:0 auto 26px; font-size:clamp(15px,1.3vw,19px); line-height:1.5; font-weight:600; text-wrap:balance}
   
   /* ---------- les trois telephones ---------- */
-  /* tout tient dans le premier ecran avec le heros (Amaury, 20/10/2026) : --k regle la taille */
+  /* tout tient dans le premier ecran avec le heros (20/10/2026) : --k regle la taille */
   .lp-clips{padding:clamp(26px,4vh,40px) 0 64px}
   .lp-clips-grid{position:relative; max-width:560px; margin:0 auto; padding:0 var(--sq-gut); display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto auto; gap:22px 0; align-items:start}
@@ -388,7 +388,7 @@
   .lp-faq .lp-plus{margin-top:40px}
 
   /* ---------- l'appel, en plein ecran ----------
-     Amaury, 20/10/2026 : chaque « Reserver un appel » ouvre la prise de
+     20/10/2026 : chaque « Reserver un appel » ouvre la prise de
      rendez-vous par-dessus toute la page, sans la faire defiler ; une croix la
      ferme. La page dessous ne defile plus tant qu'elle est ouverte. */
   html.modale-ouverte, html.modale-ouverte body{overflow:hidden}

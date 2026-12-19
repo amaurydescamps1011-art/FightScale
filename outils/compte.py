@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """La fenetre de creation de l'espace club, partagee par toutes les pages.
 
-Amaury, 22/09/2026 : « tous les boutons Referencer ma salle ne doivent pas mener
+22/09/2026 : « tous les boutons Referencer ma salle ne doivent pas mener
 vers la page Referencer ma salle. C'est que le bouton sur le banner qui mene vers
 la page, mais sinon ca mene directement vers la creation d'un compte. » Donc la
 fenetre ne peut plus vivre sur la seule page de vente : chaque page la porte, et

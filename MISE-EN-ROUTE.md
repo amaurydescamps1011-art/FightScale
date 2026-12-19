@@ -61,7 +61,7 @@ Selon la version, la case s'appelle *Confirm email* ou *Enable email
 confirmations* ; si elle n'est pas là, elle est sur
 https://supabase.com/dashboard/project/qhbutuhdmyajlgorbhxf/settings/auth
 
-**Attention à ne pas confondre trois interrupteurs voisins** (Amaury s'est fait
+**Attention à ne pas confondre trois interrupteurs voisins** (le fondateur s'est fait
 avoir le 23/09) :
 
 | Réglage | Doit être |

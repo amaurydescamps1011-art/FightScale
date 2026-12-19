@@ -7,7 +7,7 @@ partager proprement."""
 import os, re, shutil
 
 SORTIE = 'site'
-# Depuis le 18/10/2026 le site ne porte que l'agence (Amaury : « le truc principal
+# Depuis le 18/10/2026 le site ne porte que l'agence (le fondateur : « le truc principal
 # maintenant c'est vraiment l'agence »). Sa page est servie a la racine du domaine ;
 # les pages legales restent, le formulaire de rappel collectant des donnees
 # personnelles. Le site complet d'avant vit sur la branche
@@ -62,7 +62,7 @@ GABARIT = '''<!doctype html>
 </html>
 '''
 
-# Le monogramme tel qu'Amaury l'a donne le 22/09/2026 : M noir, C rouge, sur
+# Le monogramme tel que le fondateur l'a donne le 22/09/2026 : M noir, C rouge, sur
 # fond clair. Il occupe 389,3 sur 370,9 ; on le centre dans un carre a peine
 # plus grand, parce qu'a 16 px dans un onglet chaque pixel de marge est un pixel
 # de monogramme en moins, et le fond clair disparait de toute facon dans une
@@ -101,9 +101,9 @@ for nom, (servi, titre, descr) in DESCR.items():
 # constantes qu'elles en lisaient (build_clubs.py, pages legeres)
 DEPOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
-# Le logo de Gota (Amaury, 08/10/2026), la photo des telephones dessines du heros
+# Le logo de Gota (08/10/2026), la photo des telephones dessines du heros
 # (19/10/2026), la VSL de la page agence et les bulles de gerants a cote de
-# « +25 salles » (portraits Soul 2.0 voulus par Amaury, 20/10/2026).
+# « +25 salles » (portraits Soul 2.0 voulus par 20/10/2026).
 AGENCE = ['photos/gerant-%s.webp' % n for n in ('boxe', 'mma', 'muaythai', 'jjb', 'kick')]
 AGENCE += ['photos/gota-logo.webp', 'photos/agence-heros.webp', 'video/vsl-agence.mp4', 'video/vsl-agence-affiche.webp']
 for rel in AGENCE:

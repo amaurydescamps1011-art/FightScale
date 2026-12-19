@@ -41,7 +41,7 @@
   .rassure svg{color:var(--rouge-lien); flex-shrink:0}
   /* Le premier bouton tombait a 2126 px sur un telephone : deux ecrans et demi avant
      de pouvoir agir. Il y en a un ici aussi, celui du bloc « Comment ca se passe »
-     reste en place (Amaury, 22/09/2026). */
+     reste en place (22/09/2026). */
   .hero-club-actions{margin-top:28px}
 
   /* Le heros faisait 602 px sur un telephone pour un titre de deux lignes : on ne
@@ -311,7 +311,7 @@
     .chiffres-club li:nth-child(odd)::before{left:0}
   }
   /* « 100+ », « 30 000 », « 500 », « 0 € » tiennent a deux par ligne jusqu'a 320 px :
-     les empiler faisait quatre rangees pour quatre mots (Amaury, 22/09/2026). */
+     les empiler faisait quatre rangees pour quatre mots (22/09/2026). */
   @media (max-width:420px){
     .chiffres-club li{padding-right:10px}
     .chiffres-club li + li:not(:nth-child(odd)){padding-left:14px}
@@ -641,7 +641,7 @@
   .esp-check-mot a{color:var(--rouge-lien); font-weight:700; text-underline-offset:3px}
 
   /* ---------- le tableau de bord de l'espace club ----------
-     Amaury, 23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le
+     23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le
      build. Faut mettre le max de data. » Les chiffres d'abord, la courbe des
      visites, puis l'entonnoir qui dit ou ca coince. */
   .esp-bloc{padding-top:clamp(34px,3.6vw,52px)}

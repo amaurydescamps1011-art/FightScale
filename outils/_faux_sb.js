@@ -278,7 +278,7 @@ window.supabase = {
         return Promise.resolve({ data: id, error: null });
       },
       /* Les fonctions Stripe (paiement, achat-pack). Fermees par defaut, comme
-         tant qu'Amaury ne les a pas deployees : l'appel rend un 404 et la page
+         tant que le fondateur ne les a pas deployees : l'appel rend un 404 et la page
          retombe sur la demande a la main. `__FAUX__.caisse = true` les ouvre ;
          elles rendent alors une adresse de ce site, qui tient lieu de Stripe. */
       functions: { invoke: function (nom, o){

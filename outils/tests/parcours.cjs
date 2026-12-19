@@ -94,7 +94,7 @@ const url = f => 'file://' + path.join(S, f);
   if (!rech.cta) erreurs.push('recherche : « referencer ma salle » ne mene pas a la page Referencer');
 
   // --- 5. recherche -> page de vente -> fenetre -> fiche ---
-  // Amaury, 24/09/2026 : le bouton « Referencer ma salle » du bandeau mene a la
+  // 24/09/2026 : le bouton « Referencer ma salle » du bandeau mene a la
   // page Referencer votre salle (clubs.html) ; c'est la que la fenetre s'ouvre.
   if (await p.getAttribute('a.btn-rouge:has(.l-long)', 'href') !== 'clubs.html')
     erreurs.push('bandeau : « referencer ma salle » ne mene pas a la page Referencer');

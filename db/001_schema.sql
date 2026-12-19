@@ -7,7 +7,7 @@
 --   1. auth.users appartient a Supabase, on n'y touche pas. Un gerant s'y inscrit,
 --      et `club_membre` relie son compte a son club.
 --   2. Un club a un `statut`. Rien n'est public avant `publie` : c'est la
---      validation d'Amaury qui fait paraitre une fiche, jamais l'inscription.
+--      validation du fondateur qui fait paraitre une fiche, jamais l'inscription.
 --   3. Le RLS (Row Level Security) est ce qui protege reellement les donnees.
 --      La cle « anon » du site est publique par construction ; ce sont ces
 --      politiques, pas le secret de la cle, qui empechent un gerant de lire ou
@@ -63,7 +63,7 @@ create table if not exists club (
   -- `jour` va de 0 (lundi) a 6. L'`id` est tire au sort par le formulaire et ne
   -- change plus : c'est lui qu'une demande de seance d'essai designe, pour que
   -- la reservation tombe sur un vrai cours et le reste quand le club reordonne
-  -- son planning (Amaury, 23/09/2026).
+  -- son planning (23/09/2026).
   cours         jsonb  not null default '[]'::jsonb,
   -- chemins dans le bucket « photos-clubs », dans l'ordre de la galerie
   photos        text[] not null default '{}',
@@ -103,7 +103,7 @@ create table if not exists club_membre (
 create index if not exists club_membre_membre_idx on club_membre (membre_id);
 
 -- --------------------------------------------------------- le profil du compte
--- Amaury, 23/09/2026 : « meme le mec gratuit qui a cree un compte, il y ait un
+-- 23/09/2026 : « meme le mec gratuit qui a cree un compte, il y ait un
 -- minimum de data, au moins qu'il ait un profil de compte et qu'il soit
 -- enregistre quelque part ». `auth.users` appartient a Supabase et ne garde
 -- qu'une adresse et un mot de passe ; ce que la personne ecrit sur elle-meme
@@ -173,7 +173,7 @@ $$ select exists (
 -- deja un club : un gerant, un club, tant qu'on n'a pas besoin du contraire.
 -- La source du lien qui a amene le gerant (?src= ou utm_source), gardee par le
 -- navigateur jusqu'a l'inscription : c'est elle qui dit si un club vient de la
--- campagne e-mail (Amaury, 28/09/2026). Nettoyee ici, jamais affichee en public.
+-- campagne e-mail (28/09/2026). Nettoyee ici, jamais affichee en public.
 alter table club add column if not exists source text;
 alter table club drop constraint if exists club_source_courte;
 alter table club add constraint club_source_courte check (source is null or length(source) <= 60);
@@ -208,7 +208,7 @@ revoke all on function creer_mon_club(text, text) from public, anon;
 grant execute on function creer_mon_club(text, text) to authenticated;
 
 -- -------------------------------------------- les demandes de seance d'essai
--- La regle metier d'Amaury : un lead n'est compte que si la reservation est
+-- La regle metier du fondateur : un lead n'est compte que si la reservation est
 -- confirmee. Le statut porte donc cette distinction des maintenant.
 do $$ begin
   create type statut_demande as enum ('recue', 'confirmee', 'honoree', 'absente', 'annulee');
@@ -611,7 +611,7 @@ create trigger commande_pack_previent after update of statut on commande_pack
   execute function previent_pack_paye();
 
 -- Un envoi quotidien aux clubs (« prospects a rappeler aujourd'hui ») a existe
--- quelques minutes le 24/09/2026. Amaury n'en veut pas : des e-mails pour rien.
+-- quelques minutes le 24/09/2026. le fondateur n'en veut pas : des e-mails pour rien.
 -- Les relances qu'il veut vont au pratiquant, avant sa seance. On retire la
 -- tache et la fonction pour qui aurait deja colle cette version.
 do $$ begin
@@ -620,7 +620,7 @@ exception when others then null; end $$;
 drop function if exists relances_du_jour();
 
 -- --------------------------------------------- les vues d'une fiche de club
--- Amaury, 23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le build.
+-- 23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le build.
 -- Faut mettre le max de data. » Le premier chiffre qu'un gerant veut voir, c'est
 -- combien de gens ont regarde sa salle -- et c'est aussi celui qui vend le Pro :
 -- tant de personnes ont vu la fiche, aucune n'a pu appeler.
@@ -829,7 +829,7 @@ $$ select exists (
       where id = cible and statut = 'publie' and offre = 'pro'
    ) $$;
 
--- Amaury, 23/09/2026 : une seance d'essai doit tomber sur un horaire de cours.
+-- 23/09/2026 : une seance d'essai doit tomber sur un horaire de cours.
 -- Ce serait facile a tenir dans le formulaire, et ne tiendrait rien : la page
 -- parle a la base avec une cle publique. La regle est donc ici. Un club qui n'a
 -- pas encore saisi son planning accepte le texte libre d'avant ; des qu'il en a
@@ -909,7 +909,7 @@ create policy abonnement_lecture on abonnement
 -- =====================================================================
 -- L'annuaire public
 -- =====================================================================
--- Amaury, 23/09/2026 : « sur le mode gratuit, il n'y a pas moyen de contacter
+-- 23/09/2026 : « sur le mode gratuit, il n'y a pas moyen de contacter
 -- la salle ni de reserver de seances ». Les coordonnees sont le paywall : c'est
 -- ce qui fait passer un club au Pro.
 --

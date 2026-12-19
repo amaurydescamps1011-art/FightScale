@@ -107,7 +107,7 @@ function calcule(){
                 (!etat.ouvert || o.ouvert) && (!etat.pro || o.pro);
     (garde ? res : autres).push(o);
   });
-  /* La mise en avant des clubs Pro (Amaury, 23/09/2026). Le tri de JavaScript
+  /* La mise en avant des clubs Pro (23/09/2026). Le tri de JavaScript
      est stable, donc trier sur le seul drapeau Pro remonte les abonnes en
      gardant la distance a l'interieur de chaque groupe. On ne le fait qu'ici,
      sur une liste deja restreinte a un rayon autour de la ville cherchee :

@@ -91,7 +91,7 @@ ok "le visiteur ne lit plus la table des clubs" \
    "$(q "set role anon; select coalesce(string_agg(nom,', ' order by nom),'(rien)') from club;")" "(rien) "
 ok "il lit l'annuaire, et seulement les publies" \
    "$(q "set role anon; select string_agg(nom,', ' order by nom) from annuaire;")" "Club B, Club D "
-# le paywall d'Amaury (23/09/2026) : pas de coordonnees sans abonnement
+# le paywall du fondateur (23/09/2026) : pas de coordonnees sans abonnement
 ok "un club gratuit ne rend ni tel ni mail ni reseaux" \
    "$(q "set role anon; select coalesce(tel,'-')||coalesce(mail,'-')||coalesce(instagram,'-') from annuaire where nom='Club D';")" "--- "
 ok "un club Pro les rend" \
@@ -158,7 +158,7 @@ ok "le visiteur ne relit pas son propre depot" \
    "$(q "set role anon; insert into demande (club_id,nom,mail) values ('bbbbbbbb-0000-0000-0000-000000000002','Zoe','z@ex.fr') returning nom;" | cut -c1-5)" "ERROR"
 ok "et la demande passe alors" \
    "$(q "set role anon; with i as (insert into demande (club_id,nom,mail) values ('dddddddd-0000-0000-0000-000000000004','P','p@ex.fr') returning 1) select count(*) from i;")" "1 "
-# Amaury, 23/09/2026 : une seance d'essai doit tomber sur un horaire de cours.
+# 23/09/2026 : une seance d'essai doit tomber sur un horaire de cours.
 # Tant que le club n'a pas de planning, le texte libre reste accepte (ci-dessus).
 # Des qu'il en a un, la base n'accepte plus qu'un de ses cours -- sinon la regle
 # ne tiendrait que dans le formulaire, et un depot a la main passerait a cote.
@@ -182,7 +182,7 @@ ok "les notes ne sortent pas cote public" \
    "$(q "set role anon; select coalesce(string_agg(notes,','),'(rien)') from demande;")" "(rien) "
 ok "un autre gerant n'y touche pas" \
    "$(q "$(cnx $A) with u as (update demande set notes='pirate' returning 1) select count(*) from u;")" "0 "
-# Le profil du compte (Amaury, 23/09/2026 : « au moins qu'il ait un profil de
+# Le profil du compte (23/09/2026 : « au moins qu'il ait un profil de
 # compte et qu'il soit enregistre quelque part »). Il existe des l'inscription,
 # meme sans club, et chacun ne voit que le sien.
 ok "le profil nait avec le compte" \

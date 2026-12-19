@@ -397,7 +397,7 @@ describe('POST /reserver', () => {
     assert.equal(m.base.lignes[2].email, 'k_b@salle.fr');
   });
 
-  test('un saut de ligne dans un champ ne fabrique ni sujet casse ni fausse ligne dans le mail d\'Amaury', async () => {
+  test('un saut de ligne dans un champ ne fabrique ni sujet casse ni fausse ligne dans le mail d\'le fondateur', async () => {
     const m = monde();
     const { r } = await reserve(m, {
       prenom: 'Karim\nE-mail : faux@evil.example', nom: 'Ben\tali\r\n\u0000x', club: 'Team\rOuragan',
@@ -427,7 +427,7 @@ describe('POST /reserver', () => {
     /* l'annulation aussi */
     await m.appelle('/annuler', { method: 'POST', body: JSON.stringify({ token: l.token_annulation }) });
     const ama = m.mail.envoyes.at(-1);
-    assert.equal(ama.genre, 'annulation_amaury');
+    assert.equal(ama.genre, 'annulation_equipe');
     assert.ok(!/[\r\n]/.test(ama.sujet));
     assert.equal((ama.texte.match(/^E-mail : /gm) || []).length, 1);
     /* et l'agenda : la description met les lignes du projet en retrait */
@@ -478,7 +478,7 @@ describe('POST /reserver', () => {
     assert.equal(g.crees[1].meet, false);
   });
 
-  test('Google en panne : la reservation est prise, lien null, Amaury prevenu', async () => {
+  test('Google en panne : la reservation est prise, lien null, le fondateur prevenu', async () => {
     const g = googleSimule({ panneCreation: true });
     const m = monde({ google: g });
     const { r, j } = await reserve(m, { format: 'meet', telephone: undefined });
@@ -647,7 +647,7 @@ describe('annuler', () => {
     assert.equal(pro.genre, 'annule_prospect');
     assert.equal(pro.sujet, 'RDV annulé · mardi 13 janvier à 09:30');
     assert.match(pro.html, /href="https:\/\/monclubcombat\.fr\/#appel"/);
-    assert.equal(ama.genre, 'annulation_amaury');
+    assert.equal(ama.genre, 'annulation_equipe');
     assert.equal(ama.sujet, '❌ Annulation · Karim Benali · mardi 13 janvier à 09:30');
     assert.match(ama.texte, /Le créneau du mardi 13 janvier à 09:30 est de nouveau libre\./);
 
@@ -753,7 +753,7 @@ describe('textes et journal', () => {
     m.deps.maintenant = () => new Date('2026-01-13T08:15:00Z');
     await m.appelle('/rappels', { method: 'POST', headers: { 'x-cron-secret': 'secret-de-test' } });
     const genres = new Set(m.mail.envoyes.map((c) => c.genre));
-    assert.deepEqual([...genres].sort(), ['annulation_amaury', 'annule_prospect', 'confirmation', 'nouvelle_resa', 'rappel']);
+    assert.deepEqual([...genres].sort(), ['annulation_equipe', 'annule_prospect', 'confirmation', 'nouvelle_resa', 'rappel']);
     for (const c of m.mail.envoyes) {
       const tout = c.sujet + c.html + c.texte + (c.pieces || []).map((p) => p.contenu).join('');
       assert.ok(!tout.includes('—'), 'tiret long dans ' + c.genre);

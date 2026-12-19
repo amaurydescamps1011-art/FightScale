@@ -2,7 +2,7 @@
    Il porte ce qui ne change pas d'une page a l'autre : ou on est, le nom de la
    salle, la pastille des demandes en attente, le back-office pour l'equipe et
    le rappel du palier. Le compte et la deconnexion vivent en haut a droite,
-   dans le menu du compte (Amaury, 24/09/2026 : « comme le font habituellement
+   dans le menu du compte (24/09/2026 : « comme le font habituellement
    les logiciels »). Au passage, la deconnexion ne clignote plus au pied du rail
    pendant que le rappel du palier se charge.
 
@@ -98,7 +98,7 @@
      ligne qui confirme ; pour un gratuit, la porte vers l'abonnement. */
   function palier(club, mail){
     var pro = (club.offre || 'gratuit') === 'pro';
-    /* Amaury, 24/09/2026 : le « Passer au Pro » du rail « n'est pas connecte ».
+    /* 24/09/2026 : le « Passer au Pro » du rail « n'est pas connecte ».
        Il mene donc tout droit a la page de paiement Stripe, comme celui de
        l'espace club, avec l'identifiant du club et l'e-mail du compte. */
     var lien = SB.stripe && SB.stripe.pro;

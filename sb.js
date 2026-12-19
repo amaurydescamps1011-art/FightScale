@@ -30,7 +30,7 @@ window.MCC = (function (){
 
   function prete(){ return !!client; }
 
-  /* D'ou vient le visiteur. Amaury, 28/09/2026 : savoir quels clubs arrivent
+  /* D'ou vient le visiteur. 28/09/2026 : savoir quels clubs arrivent
      par la campagne e-mail. Le lien porte ?src=mail (ou utm_source, et
      utm_campaign s'il y en a une) ; on le garde dans le navigateur, puisque
      l'inscription peut venir trois pages plus loin, et c'est la creation du
@@ -71,7 +71,7 @@ window.MCC = (function (){
       .catch(function (){ return null; });
   }
 
-  /* Le club du compte, cree s'il n'existe pas encore. Amaury, 24/09/2026 : la
+  /* Le club du compte, cree s'il n'existe pas encore. 24/09/2026 : la
      creation de compte doit mener droit a l'espace club, sans page entre les
      deux. C'est donc la premiere page ouverte apres l'inscription (l'espace
      club, ou la fiche) qui cree le club, avec le nom saisi dans la fenetre
@@ -94,7 +94,7 @@ window.MCC = (function (){
   }
 
   /* ---- le profil du compte ----
-     Amaury, 23/09/2026 : un compte doit etre un vrai compte, « au moins qu'il
+     23/09/2026 : un compte doit etre un vrai compte, « au moins qu'il
      ait un profil de compte et qu'il soit enregistre quelque part », meme en
      gratuit et meme sans club. La ligne vit dans la table `profil`, une par
      compte, que chacun est seul a lire et a ecrire (politiques profil_*).
@@ -244,7 +244,7 @@ window.MCC = (function (){
   /* Le planning que le club a saisi, range par jour et remis dans l'ordre des
      heures. C'est la meme liste qui s'affiche sur la fiche et qui alimente le
      choix de la seance d'essai : un pratiquant reserve un cours qui existe,
-     jamais un creneau invente (Amaury, 23/09/2026). */
+     jamais un creneau invente (23/09/2026). */
   function coursDuJour(liste, jour){
     return (liste || []).filter(function (x){ return +x.jour === jour && x.de && x.a; })
       .sort(function (a, b){ return a.de < b.de ? -1 : a.de > b.de ? 1 : 0; })
@@ -303,7 +303,7 @@ window.MCC = (function (){
   /* `annuaire` et pas `club` : c'est une vue, et la seule lecture publique qui
      reste. Elle ne rend que les clubs publies, et elle remplace par null le
      telephone, l'e-mail, le site et les reseaux d'un club sans abonnement --
-     les coordonnees sont ce que le Pro achete (Amaury, 23/09/2026), donc la
+     les coordonnees sont ce que le Pro achete (23/09/2026), donc la
      base ne les donne a personne, pas meme a qui refait la requete a la main. */
   function clubsPublies(){
     if (!client) return Promise.resolve([]);
@@ -426,7 +426,7 @@ window.MCC = (function (){
     return e;
   }
   /* Les pages de paiement hebergees par Stripe (liens de paiement), creees dans
-     le compte Stripe le 24/09/2026. Amaury : « la page de paiement que tu m'as
+     le compte Stripe le 24/09/2026. « la page de paiement que tu m'as
      faite, c'est la page qui donne le moins confiance au monde ». Le paiement
      se fait donc entierement chez Stripe ; le webhook `paiement-stripe` relie
      ensuite l'abonnement au club (client_reference_id) ou cree la commande de

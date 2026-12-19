@@ -2,7 +2,7 @@
    La video part seule en muet (elle pese 8 Mo : rien n'est charge avant), la
    barre du bas suit la lecture au telephone et s'efface sur la carte de
    rendez-vous, et la carte porte le tunnel de prise de rendez-vous, meme
-   mecanique que la page « reserver » de GenIA (Amaury, 19/10/2026), qui parle
+   mecanique que la page « reserver » de GenIA (19/10/2026), qui parle
    a la fonction Supabase `rdv` en simple fetch ; depuis le 20/10/2026, elle
    s'ouvre en plein ecran par-dessus la page. Depuis la refonte sur le
    modele Squale (19/10/2026), la page porte aussi un peu de mouvement : les
@@ -72,7 +72,7 @@
   if (location.hash) ouvreQuestion(location.hash, true);
 
   /* ---------- la video ----------
-     Elle part seule, en muet et en boucle (Amaury, 09/10/2026), mais pas
+     Elle part seule, en muet et en boucle (09/10/2026), mais pas
      avant d'etre a l'ecran : elle pese 8 Mo et le HTML ne precharge que ses
      metadonnees, c'est l'approche (40 % visible) qui la lance, et elle se met
      en pause hors ecran. Le bouton « Touchez pour le son » la remet a zero
@@ -98,7 +98,7 @@
         if (e.isIntersecting) lance(); else video.pause();
       }, { threshold: 0.4 }).observe(cadreVideo);
     } else lance();
-    /* comme chez Squale (Amaury, 20/10/2026) : on touche pour le son, la
+    /* comme chez Squale (20/10/2026) : on touche pour le son, la
        video repart du debut et tourne, sans commandes ni pause */
     lecture.addEventListener('click', function (){
       cadreVideo.classList.add('joue');
@@ -134,7 +134,7 @@
   }
 
   /* ---------- la prise de rendez-vous ----------
-     Amaury, 19/10/2026 : « exactement comme sur GenIA » ; 20/10/2026 : en
+     19/10/2026 : « exactement comme sur GenIA » ; 20/10/2026 : en
      plein ecran, et seulement les questions qui disent si la salle vaut un
      appel. Six ecrans (0 a 5) : gerant ou non, nombre d'adherents, prix de
      l'abonnement, le creneau, les coordonnees, la confirmation. Les ecrans sont ecrits dans le HTML ; ici on les enchaine,
@@ -480,7 +480,7 @@
     var d = etat.d;
     /* les trois reponses partent avec leur libelle dans les champs que le
        serveur connait deja : situation = gerant, discipline = adherents,
-       objectif = abonnement (le mail d'Amaury les nomme ainsi) */
+       objectif = abonnement (le mail du fondateur les nomme ainsi) */
     var corps = {
       debut: d.debut, prenom: d.prenom, nom: d.nom, email: d.email, format: d.format,
       club: d.club, ville: d.ville,

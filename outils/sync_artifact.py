@@ -3,7 +3,7 @@
 
 L'Artifact attend un fragment : titre, styles, contenu. On enleve donc
 l'enveloppe html/head/body et les balises de referencement, qui n'ont pas de
-sens dans une maquette. Le reste est repris tel quel, pour que ce qu'Amaury
+sens dans une maquette. Le reste est repris tel quel, pour que ce que le fondateur
 regarde soit exactement ce que Vercel sert.
 """
 import os, re, shutil, sys

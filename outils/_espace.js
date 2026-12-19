@@ -183,7 +183,7 @@
   }
 
   /* ---------- le tableau de bord ----------
-     Amaury, 23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le
+     23/09/2026 : « dans l'espace club, il n'y a rien, donc faut le
      build. Faut mettre le max de data. » Tout ce qui s'affiche ici sort de la
      base : les visites de `vue_fiche`, le reste des demandes du club. Un club
      qui vient d'arriver voit des zeros, pas une demonstration. */
@@ -318,7 +318,7 @@
   }
 
   /* ---------- le Pro, montre plutot que cache ----------
-     Amaury, 23/09/2026 : « ne pas barrer les espaces auxquels il n'a pas acces,
+     23/09/2026 : « ne pas barrer les espaces auxquels il n'a pas acces,
      mais les mettre en grise ». Un club gratuit voit donc les sections du Pro,
      grisees et fermees, avec de quoi les ouvrir. Rien n'est simule : ce sont les
      fonctions, pas de fausses lignes de prospects. */
@@ -352,7 +352,7 @@
      paiement), sans passer par une fonction a nous. Le site y ajoute
      l'identifiant du club (client_reference_id) et l'e-mail du compte ; le
      webhook `paiement-stripe` relie l'abonnement au club et ouvre le Pro.
-     Amaury, 24/09/2026 : pas de « demande envoyee » a la place d'un paiement. */
+     24/09/2026 : pas de « demande envoyee » a la place d'un paiement. */
   function versStripe(base, club){
     return SB.session().then(function (s){
       var mail = s && s.user && s.user.email;
@@ -603,7 +603,7 @@
 
   var liste = document.getElementById('esp-demandes');
 
-  /* Le suivi porte la regle metier d'Amaury : une demande recue n'est pas un lead,
+  /* Le suivi porte la regle metier du fondateur : une demande recue n'est pas un lead,
      seule une reservation confirmee en est un. Ce sont ces boutons qui font la
      bascule, et c'est de la que sortent les chiffres du haut de page. */
   liste.addEventListener('click', function (e){

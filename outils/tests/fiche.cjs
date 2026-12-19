@@ -23,7 +23,7 @@ const OUT = require('path').join(__dirname, '..', 'captures');
   await p.waitForTimeout(1200);
   const compte = await p.textContent('#compte');
   const vide = await p.isVisible('.vide');
-  // Amaury, 24/09/2026 : tous les « Referencer ma salle » menent a la page de
+  // 24/09/2026 : tous les « Referencer ma salle » menent a la page de
   // vente (clubs.html) ; seuls « Acces pro » et « Espace club » ouvrent la fenetre
   const cta = await p.getAttribute('.vide-cta', 'href');
   console.log('recherche   :', compte.trim(), '| etat vide =', vide, '| mene a:', cta);

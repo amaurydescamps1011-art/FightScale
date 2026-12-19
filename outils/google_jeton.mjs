@@ -8,7 +8,7 @@
 
    Le script ouvre un petit serveur sur http://127.0.0.1:8769/, affiche
    l'adresse de consentement a ouvrir dans un navigateur connecte au compte
-   Google d'Amaury, recoit le code de retour, l'echange contre les jetons et
+   Google du fondateur, recoit le code de retour, l'echange contre les jetons et
    AFFICHE le refresh token a l'ecran. Il n'ecrit rien, nulle part : le jeton
    se colle dans les secrets de la fonction (GOOGLE_REFRESH_TOKEN) et c'est tout.
 
@@ -102,7 +102,7 @@ const serveur = http.createServer(async (req, res) => {
 
 serveur.listen(PORT, '127.0.0.1', () => {
   console.log(`\nServeur de retour sur ${redirection}`);
-  console.log('Ouvrez cette adresse dans un navigateur connecté au compte Google d’Amaury :\n');
+  console.log('Ouvrez cette adresse dans un navigateur connecté au compte Google d’le fondateur :\n');
   console.log(url.href + '\n');
   console.log('(si la machine n’a pas de navigateur, copiez l’adresse ailleurs : le retour doit revenir ici, sur 127.0.0.1)');
 });

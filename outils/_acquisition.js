@@ -5,7 +5,7 @@
    formulaire « etre rappele » qui ecrit dans la table contact_acquisition. La base previent l'equipe par e-mail dans les deux cas
    (previent_l_equipe() et previent_pack_paye() dans db/001_schema.sql).
 
-   Amaury, 24/09/2026 : « un tout petit peu plus d'effet, que ce soit pas
+   24/09/2026 : « un tout petit peu plus d'effet, que ce soit pas
    fige », « prendre un rendez-vous avec un bloc Calendly », « directement payer
    des seances d'essai, les packs ». */
 (function (){
@@ -55,7 +55,7 @@
      d'engagement choisie : un lien de paiement par pack et par duree, crees
      dans Stripe. Stripe y demande la carte, l'adresse de facturation, le nom
      du club et sa ville ; le webhook `paiement-stripe` cree la commande.
-     Amaury, 24/09/2026 : notre caisse maison « donne le moins confiance au
+     24/09/2026 : notre caisse maison « donne le moins confiance au
      monde ». */
   tous('.ag-packs li[data-pack]').forEach(function (li){
     var b = li.querySelector('.ag-choisir');
@@ -102,7 +102,7 @@
   })();
 
   /* ---------- le panneau « En discuter » ----------
-     Amaury, 24/09/2026 : plutot qu'un formulaire en bas de page, « un pop-up
+     24/09/2026 : plutot qu'un formulaire en bas de page, « un pop-up
      sur le cote (...) et la ca ouvre sur un Calendly ». Tout element marque
      data-parler l'ouvre ; Echap, la croix et le voile le referment, et le
      focus revient au bouton qui l'a ouvert. */

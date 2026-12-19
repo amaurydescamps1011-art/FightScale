@@ -1,7 +1,7 @@
 /* Fiche salle.
    Ce que porte la fiche gratuite : adresse et localisation, horaires, disciplines,
    présentation, photos. Le club y est trouvable, et c'est tout.
-   Ce que le palier Pro ajoute (Amaury, 23/09/2026) : le téléphone, l'e-mail, le
+   Ce que le palier Pro ajoute (23/09/2026) : le téléphone, l'e-mail, le
    site et les réseaux, la demande de séance d'essai en ligne, et la mise en
    avant dans les résultats. Sans abonnement, un pratiquant n'a aucun moyen de
    joindre la salle depuis ici : c'est ce manque qui fait passer un club au Pro.
@@ -302,7 +302,7 @@ function ouvreEssai(s){
   choix.innerHTML = ['<option value="">Peu importe</option>'].concat(
     s[5].map(function (x){ return '<option>' + echappe(x) + '</option>'; })).join('');
 
-  /* Amaury, 23/09/2026 : une seance d'essai tombe sur un horaire de cours. Si la
+  /* 23/09/2026 : une seance d'essai tombe sur un horaire de cours. Si la
      salle a saisi son planning, le pratiquant choisit un cours et rien d'autre ;
      sinon on garde le texte libre, sans quoi une salle sans planning ne pourrait
      plus rien recevoir. La base tient la meme regle, elle ne se contente pas de

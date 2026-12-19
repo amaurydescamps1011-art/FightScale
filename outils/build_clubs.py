@@ -67,7 +67,7 @@ ANCRE = '#creer' if QUI == 'clubs' else 'clubs.html'
 header = header.replace('href="clubs.html"', 'href="%s"' % ANCRE)
 footer = vers_accueil(footer, {'top': 'index.html'})
 footer = footer.replace('href="clubs.html"', 'href="%s"' % ANCRE)
-# Amaury, 24/09/2026 : sur la page Referencer votre salle, « Referencer ma
+# 24/09/2026 : sur la page Referencer votre salle, « Referencer ma
 # salle » demande tout de suite de creer le compte, bandeau et pied compris.
 if QUI == 'clubs':
     header = header.replace('href="#creer"><span class="l-long">', 'href="#creer" data-compte><span class="l-long">')
@@ -95,7 +95,7 @@ APPAREIL = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke=
 
 # La maquette de fiche montre une vraie photo de salle quand elle est deposee, et
 # retombe sur la bande dessinee sinon : le gerant voit ce qu'il obtiendra, pas un
-# rectangle gris qui se lit comme une image cassee (Amaury, 22/09/2026).
+# rectangle gris qui se lit comme une image cassee (22/09/2026).
 import gen_salles
 _ph = [x for x in gen_salles.photos_exemple() if x]
 OB_VISUEL = ('<img class="ob-photo" src="%s" alt="" width="1600" height="800" loading="lazy" '
@@ -103,7 +103,7 @@ OB_VISUEL = ('<img class="ob-photo" src="%s" alt="" width="1600" height="800" lo
              else APPAREIL + '<span>Votre photo</span>')
 
 # ---- l'espace pro ----
-# Amaury, 23/09/2026 : « c'est comme si c'etait un peu deux sites differents (...)
+# 23/09/2026 : « c'est comme si c'etait un peu deux sites differents (...)
 # ca doit etre comme un logiciel, avec sur le cote : l'espace club, modifie ma
 # fiche, mon compte, back-office ». Quatre pages portent donc une autre coque :
 # un rail a gauche au lieu du bandeau public, et pas de pied de page a liens de
@@ -142,7 +142,7 @@ ICONES = {
                       '<path d="M15.2 16.4 19.6 12l-4.4-4.4"/><path d="M19.6 12H9.6"/>'),
 }
 
-# L'espace agence a son bandeau et son pied a lui (Amaury, 24/09/2026 : « c'est
+# L'espace agence a son bandeau et son pied a lui (24/09/2026 : « c'est
 # encore un autre espace, c'est l'espace agence »)
 if QUI == 'acquisition':
     header = R('_agence_tete.html')
@@ -253,7 +253,7 @@ LANDING = {
     'I_RDV_FERMER': trait('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 22),
 }
 
-# La page de conversion de l'agence (Amaury, 09/10/2026 : « une landing page
+# La page de conversion de l'agence (09/10/2026 : « une landing page
 # simple basee sur la conversion ») : son bandeau sans menu et son pied sont
 # dans son corps, un seul but, reserver un appel.
 # Les quatre pages de l'agence (la page elle-meme, les deux pages legales et
@@ -274,7 +274,7 @@ if QUI == 'agence':
     for k, v in LANDING.items():
         body = body.replace('%%' + k + '%%', v)
     # Chaque nouvelle VSL garde le meme nom de fichier : l'adresse porte donc
-    # l'empreinte du fichier, sinon le telephone d'Amaury rejoue l'ancienne
+    # l'empreinte du fichier, sinon le telephone du fondateur rejoue l'ancienne
     # depuis son cache (19/10/2026). Elle change toute seule a chaque version.
     import hashlib, os
     def empreinte(rel):
@@ -283,7 +283,7 @@ if QUI == 'agence':
     body = (body.replace('%%V_VSL%%', empreinte('video/vsl-agence.mp4'))
                 .replace('%%V_AFFICHE%%', empreinte('video/vsl-agence-affiche.webp')))
 
-# Depuis le 18/10/2026 le site ne porte plus que l'agence (Amaury : « le truc
+# Depuis le 18/10/2026 le site ne porte plus que l'agence (le fondateur : « le truc
 # principal maintenant c'est vraiment l'agence (...) enleve les autres pages ») :
 # les pages legales prennent le bandeau et le pied de la page agence, pour ne
 # renvoyer nulle part ailleurs qu'a elle.

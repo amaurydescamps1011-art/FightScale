@@ -34,7 +34,7 @@ const ETAT = {
     offre: 'gratuit'
   }, {
     /* un club Pro qui a saisi son planning : c'est lui que la reservation doit
-       proposer, et rien d'autre (Amaury, 23/09/2026) */
+       proposer, et rien d'autre (23/09/2026) */
     id: 'c3', statut: 'publie', slug: 'academie-du-vieux-port',
     nom: 'Académie du Vieux-Port', ville: 'Marseille',
     adresse: '3 quai du Port', code_postal: '13002',

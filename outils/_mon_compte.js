@@ -1,5 +1,5 @@
 /* ---- Mon compte ----
-   Amaury, 23/09/2026 : « je veux que ca cree un vrai compte. Ca ouvre une
+   23/09/2026 : « je veux que ca cree un vrai compte. Ca ouvre une
    nouvelle page ou il y a un vrai profil de compte, etc. Genre, l'impression
    d'un vrai compte, pas que ca ouvre une page fichue sale et qu'apres il ne
    puisse plus rien faire, plus avoir aucune data. Je veux quand meme que, meme

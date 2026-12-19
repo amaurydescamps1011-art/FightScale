@@ -74,7 +74,7 @@
   .fen-ou[hidden]{display:none}
   .fen-form{margin-top:16px}
 
-  /* Amaury, 24/09/2026 : sur telephone la fenetre « prend toute la place de
+  /* 24/09/2026 : sur telephone la fenetre « prend toute la place de
      l'ecran, et avec le clavier elle est rognee ». On la resserre : ni
      monogramme ni sur-titre, un texte court, des champs moins hauts, et un
      voile qui laisse voir la page autour. */
@@ -129,7 +129,7 @@
   }
 
   /* ---------- le menu de compte, dans le bandeau ----------
-     Amaury, 23/09/2026 : « je veux que ca cree un vrai compte (...) l'impression
+     23/09/2026 : « je veux que ca cree un vrai compte (...) l'impression
      d'un vrai compte ». Des qu'une session est ouverte, le bouton « Referencer
      ma salle » n'a plus de sens : a sa place, le bandeau porte le compte, d'ou
      l'on atteint l'espace club, la fiche, la page du compte et la deconnexion.

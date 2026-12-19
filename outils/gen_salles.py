@@ -349,7 +349,7 @@ for i, s in enumerate(BASE):
     sorties.append(s + [detail])
 
 # Aucune salle n'est referencee tant qu'un club n'a pas donne son accord (decision
-# d'Amaury du 22/09/2026). L'annuaire est donc vide par defaut : SALLES reste une
+# du fondateur du 22/09/2026). L'annuaire est donc vide par defaut : SALLES reste une
 # liste vide, et le jeu fictif part dans SALLES_DEMO, qui ne sert qu'a montrer a
 # un gerant la tete de sa future fiche.
 #

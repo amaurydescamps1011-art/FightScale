@@ -103,7 +103,7 @@
 
   @media (max-width:1040px){ .site-nav .nav-link{display:none} }
   .l-court{display:none}
-  /* Amaury, 22/09/2026 : « j'aimerais bien que Mon Club Combat soit visible sur le
+  /* 22/09/2026 : « j'aimerais bien que Mon Club Combat soit visible sur le
      mode telephone aussi ». Le mot-symbole reste donc affiche, reduit, et c'est le
      bouton qui se resserre pour lui faire de la place : a 390 px les deux tiennent
      sur la ligne du bandeau sans que rien ne passe a la ligne. */
@@ -139,7 +139,7 @@
       linear-gradient(180deg, rgba(247,246,243,.96) 0%, rgba(247,246,243,.55) 24%,
         rgba(247,246,243,.35) 52%, rgba(247,246,243,.80) 84%, rgba(247,246,243,1) 100%)}
 
-  /* Amaury, 22/09/2026 : « la carte en arriere-plan sur le hero banner est trop
+  /* 22/09/2026 : « la carte en arriere-plan sur le hero banner est trop
      basse ». Le dessin remonte (carte.js), et le masque remonte avec lui, sinon
      c'est son haut qui s'efface et la tache visible retombe vers le bas. */
   @media (max-width:620px){
@@ -307,7 +307,7 @@
   }
   /* A une seule colonne, les trois listes de liens s'empilaient sur 877 px. Elles
      tiennent a deux jusqu'a 320 px : « Referencer ma salle » est le plus long lien
-     et il passe. (Amaury, 22/09/2026 : trop de defilement sur telephone.) */
+     et il passe. (22/09/2026 : trop de defilement sur telephone.) */
   @media (max-width:620px){
     .footer-haut{padding-block:34px; gap:26px}
     .footer-marque p{margin-top:14px; font-size:13.5px}
@@ -433,7 +433,7 @@
     .ouv-liste{margin-top:4px}
   }
   /* « 0 € » et « 5 min » tiennent cote a cote jusqu'a 320 px : les empiler
-     n'allongeait la page que pour rien (Amaury, 22/09/2026). */
+     n'allongeait la page que pour rien (22/09/2026). */
   @media (max-width:420px){
     .ouv-liste li{padding-right:12px}
     .ouv-liste li + li{padding-left:12px}
@@ -618,7 +618,7 @@
         <div class="nav-menu nav-menu-1" aria-label="Pro">
           <div class="nav-col">
             <ul>
-              <!-- Amaury, 24/09/2026 : accès pro et référencement ouvrent la
+              <!-- 24/09/2026 : accès pro et référencement ouvrent la
                    création de compte, puis l'espace club ; jamais un morceau
                    de la page d'accueil -->
               <li><a href="clubs.html" data-compte="connexion">Accès pro</a></li>
@@ -631,7 +631,7 @@
       </div>
 
       <a class="btn btn-rouge" href="clubs.html"><span class="l-long">Référencer ma salle</span><span class="l-court">Référencer</span></a>
-      <!-- Amaury, 24/09/2026 : sur telephone « il n'y a que la possibilite
+      <!-- 24/09/2026 : sur telephone « il n'y a que la possibilite
            d'appuyer sur Referencer, pas d'aller naviguer sur d'autres pages ».
            Le menu tient dans un <details> : il s'ouvre sans script, et
            _compte.js le referme au clic sur un lien ou a cote. -->

@@ -42,7 +42,7 @@ clé publiable que la page envoie n'est pas un JWT).
   - `429 { erreur: "trop_de_demandes" }` : plus de 3 réservations pour cet e-mail, ou 10 pour cette adresse IP (hachée), sur 24 h
   - `500 { erreur: "serveur" }`
   - `site_web` est le champ piège : rempli, on répond 201 et il ne se passe rien.
-  - Si Google ne répond pas, la réservation est **quand même** enregistrée (`lien_meet` null) ; le prospect lit qu'on lui enverra le lien, Amaury lit « Lien Meet non créé ».
+  - Si Google ne répond pas, la réservation est **quand même** enregistrée (`lien_meet` null) ; le prospect lit qu'on lui enverra le lien, le fondateur lit « Lien Meet non créé ».
 - `POST /annuler { token }` ou `GET /annuler?token=` : `200 { ok: true, debut }`, idempotent (`200 { ok: true, deja: true, debut }` la deuxième fois), `404 { erreur: "inconnu" }`. Supprime l'évènement Google, envoie les deux e-mails d'annulation.
 - `POST /rappels` avec `x-cron-secret: <RDV_CRON_SECRET>` : `200 { envoyes: n }`. Rappelle les `confirme` qui commencent dans moins de 60 min, une seule fois (`rappel_envoye_le`). `401` sans le secret.
 - Autre route : `404 { erreur: "route_inconnue" }` ; mauvaise méthode : `405`.
@@ -94,7 +94,7 @@ Supabase → Edge Functions → Secrets
 `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` existent déjà : Supabase les
 fournit tout seul. **Sans les quatre `GOOGLE_*`, tout marche** : créneaux
 calculés depuis les horaires et la base, format téléphone seul (`meet: false`),
-l'e-mail dit qu'Amaury appelle au numéro donné.
+l'e-mail dit que le fondateur appelle au numéro donné.
 
 ## 3. Le secret du cron dans le coffre, puis la tâche
 
@@ -145,7 +145,7 @@ doit rendre `{"creneaux":[…],"duree_min":15,"meet":false,"fuseau":"Europe/Pari
 1. Dans https://console.cloud.google.com/ créer un projet (ou en prendre un),
    puis **APIs & Services → Library** : activer **Google Calendar API**.
 2. **OAuth consent screen** : type *External*, nom « Mon Club Combat », l'adresse
-   d'Amaury en contact ; dans *Test users*, ajouter le compte Google dont
+   du fondateur en contact ; dans *Test users*, ajouter le compte Google dont
    l'agenda recevra les rendez-vous. Portées demandées par le script :
    `calendar.events` (créer et supprimer les évènements) et `calendar.freebusy`
    (lire les plages occupées).
@@ -215,7 +215,7 @@ curl -s -X POST http://localhost:8768/functions/v1/rdv/reserver -H 'content-type
   de ligne compris) deviennent une espace dans les champs à une ligne ; seul
   `projet` garde ses sauts de ligne, rendus en retrait dans les e-mails. Un
   `\n` glissé dans un prénom ne fabrique donc ni sujet cassé ni fausse ligne
-  « E-mail : … » dans le mail d'Amaury.
+  « E-mail : … » dans le mail du fondateur.
 - **Le journal** de la fonction (Edge Functions → Logs) ne porte que des
   identifiants, des dates et des codes d'erreur : jamais un nom, un e-mail, un
   téléphone ni une adresse.

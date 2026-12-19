@@ -29,7 +29,7 @@ export const PAS_MIN = 30;
 export const DELAI_MIN_H = 3;
 /** et rien au-dela de 14 jours */
 export const HORIZON_JOURS = 14;
-/** les plages ou Amaury prend des appels, heure de Paris ; un creneau doit
+/** les plages ou le fondateur prend des appels, heure de Paris ; un creneau doit
     tenir entierement dans la plage (un appel de 15 min a 12:30 finirait a
     12:45, hors plage : le dernier creneau du matin est donc 12:00) */
 export const HORAIRES: ReadonlyArray<{ de: [number, number]; a: [number, number] }> = [
@@ -93,7 +93,7 @@ export const TEXTES = {
     corps: 'Votre rendez-vous du {date} a bien été annulé. Un autre moment vous arrange ? Réservez un nouveau créneau, cela prend une minute.',
     bouton: 'Réserver un nouveau créneau',
   },
-  annulation_amaury: {
+  annulation_equipe: {
     sujet: '❌ Annulation · {prenom} {nom} · {date}',
     titre: '{prenom} {nom} a annulé son appel.',
     corps: 'Le créneau du {date} est de nouveau libre.\nClub : {club}\nVille : {ville}\nE-mail : {email}\nTéléphone : {telephone}',
@@ -104,9 +104,9 @@ export const TEXTES = {
   },
   /* le libelle du format, tel que l'ecran 3 le montre */
   format: { meet: 'Google Meet', telephone: 'Téléphone' },
-  /* « Lien visio : {lien} », repris de l'ecran de succes, pour le mail d'Amaury */
+  /* « Lien visio : {lien} », repris de l'ecran de succes, pour le mail du fondateur */
   lien_visio: 'Lien visio : {lien}',
-  /* ce qu'on ecrit a la place d'un champ vide dans le mail d'Amaury */
+  /* ce qu'on ecrit a la place d'un champ vide dans le mail du fondateur */
   vide: 'non renseigné',
 } as const;
 
@@ -140,7 +140,7 @@ export interface Rdv {
   format: Format;
   club: string;
   ville: string;
-  /* depuis le 20/10/2026, les trois questions de la page changent (Amaury) ;
+  /* depuis le 20/10/2026, les trois questions de la page changent  ;
      les colonnes gardent leur nom : discipline = nombre d'adherents,
      situation = gerant ou non, objectif = prix de l'abonnement */
   discipline: string;
@@ -190,7 +190,7 @@ export interface PieceJointe { nom: string; type: string; contenu: string }
 
 export interface Courriel {
   /** sert aux tests et au serveur local pour nommer les fichiers */
-  genre: 'confirmation' | 'nouvelle_resa' | 'rappel' | 'annule_prospect' | 'annulation_amaury';
+  genre: 'confirmation' | 'nouvelle_resa' | 'rappel' | 'annule_prospect' | 'annulation_equipe';
   a: string[];
   repondre?: string;
   sujet: string;
@@ -453,7 +453,7 @@ function tableau(lignes: Array<[string, string]>): string {
 /* Les lignes « Libelle : {champ} » du plan de textes, remplies champ par champ.
    On decoupe le GABARIT (de confiance), jamais le texte rendu : un saut de
    ligne glisse dans un champ par un visiteur ne peut donc pas fabriquer une
-   ligne « E-mail : ... » de plus dans le mail d'Amaury. Seul `projet` garde
+   ligne « E-mail : ... » de plus dans le mail du fondateur. Seul `projet` garde
    ses sauts de ligne (<br> en HTML, retrait en texte brut). */
 function lignesDe(corps: string, v: Record<string, string>): Array<[string, string]> {
   return corps.split('\n').map((l) => {
@@ -589,15 +589,15 @@ export function mailAnnuleProspect(rdv: Rdv, env: Env): Courriel {
   };
 }
 
-export function mailAnnulationAmaury(rdv: Rdv, env: Env): Courriel {
-  const T = TEXTES.annulation_amaury;
+export function mailAnnulationEquipe(rdv: Rdv, env: Env): Courriel {
+  const T = TEXTES.annulation_equipe;
   const v = { prenom: rdv.prenom, nom: rdv.nom, date: dateFr(new Date(rdv.debut)), club: rdv.club,
               ville: rdv.ville, email: rdv.email, telephone: ou(rdv.telephone, TEXTES.vide) };
   const [premiere, ...reste] = T.corps.split('\n');
   const lignes = lignesDe(reste.join('\n'), v);
   const titre = gabarit(T.titre, v);
   return {
-    genre: 'annulation_amaury', a: [notifie(env)], repondre: rdv.email,
+    genre: 'annulation_equipe', a: [notifie(env)], repondre: rdv.email,
     sujet: gabarit(T.sujet, v),
     html: cadre(titre, para(htmlSur(gabarit(premiere, v))) + tableauHtml(lignes), env),
     texte: texteBrut([titre, gabarit(premiere, v) + '\n' + tableauTexte(lignes)]),
@@ -663,7 +663,7 @@ export function occupesDe(reponse: unknown): Array<{ debut: Date; fin: Date }> {
   return sortie;
 }
 
-/** la description de l'evenement dans l'agenda d'Amaury (les sauts de ligne
+/** la description de l'evenement dans l'agenda du fondateur (les sauts de ligne
     des precisions sont mis en retrait : ils ne font pas de fausses lignes) */
 export function descriptionAgenda(rdv: Rdv): string {
   const l = [
@@ -790,7 +790,7 @@ type Refus = { erreur: 'champ_manquant'; champ: string } | { erreur: 'champ_trop
 /** un champ sur une ligne : les caracteres de controle (sauts de ligne,
     tabulations, NUL...) deviennent une espace, puis on rogne. Un `\n` glisse
     dans un prenom ne peut ainsi ni couper un sujet d'e-mail ni fabriquer une
-    ligne de plus dans le mail d'Amaury. */
+    ligne de plus dans le mail du fondateur. */
 function texte(v: unknown): string {
   return typeof v === 'string' ? v.replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/ {2,}/g, ' ').trim() : '';
 }
@@ -927,7 +927,7 @@ async function reserver(req: Request, env: Env, deps: Deps, maintenant: Date, co
   }
 
   /* l'agenda Google : un echec ne defait rien, la reservation est prise.
-     Le mail au prospect dit qu'on lui enverra le lien ; celui d'Amaury le
+     Le mail au prospect dit qu'on lui enverra le lien ; celui du fondateur le
      previent qu'il doit le faire a la main. */
   let meetAbsent = false;
   if (deps.google) {
@@ -988,7 +988,7 @@ async function annuler(req: Request, env: Env, deps: Deps, maintenant: Date, cor
     }
   }
   await envoieSansCasser(deps, mailAnnuleProspect(maj, env));
-  await envoieSansCasser(deps, mailAnnulationAmaury(maj, env));
+  await envoieSansCasser(deps, mailAnnulationEquipe(maj, env));
   deps.journal?.('info', 'annulation', { id: maj.id, debut: maj.debut });
 
   return json({ ok: true, debut: maj.debut }, 200, cors);
