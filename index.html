@@ -548,7 +548,9 @@
   @keyframes lp-derive{from{transform:translateX(-26px) rotate(var(--rot))} to{transform:translateX(26px) rotate(calc(var(--rot) + 4deg))}}
   .lp-heros-in{max-width:1120px; margin:0 auto}
   .lp-h1{max-width:1000px; margin:0 auto 18px; font-size:clamp(38px,min(4.6vw,7vh),60px); text-wrap:balance}
-  .lp-hl{font-style:normal}
+  /* le degrade est decoupe sur la boite du mot : avec l espacement serre, la fin des
+     lettres (le s de garantis, le t de resultat) depassait et etait rognee */
+  .lp-hl{font-style:normal; padding:0 .08em .06em; margin:0 -.08em -.06em; -webkit-box-decoration-break:clone; box-decoration-break:clone}
   .lp-br-large{display:inline}
   .lp-chapo{max-width:640px; margin:0 auto 26px; font-size:clamp(15px,1.3vw,19px); line-height:1.5; font-weight:600; text-wrap:balance}
   
@@ -677,6 +679,11 @@
     .lp-v-grille{max-width:clamp(400px, calc(122vh - 431.8px), 860px); gap:clamp(12px,1.6vw,22px)}
   }
   @media (max-width:680px){
+    /* comme Squale au telephone : le premier ecran ne montre que le titre, le
+       bouton vers le milieu et les telephones en bas ; les cartons chiffres
+       arrivent au defilement */
+    main .lp-heros{padding-top:max(26px, calc(13svh - 50px))}
+    main .lp-clips{padding:max(22px, 15svh) 0 max(40px, 16svh)}
     .lp-v-grille{gap:10px}
     .lp-v:nth-child(1){transform:translateY(14px) rotate(-2.5deg)}
     .lp-v:nth-child(2){transform:translateY(-4px) scale(1.05)}
@@ -1296,18 +1303,6 @@
 
     <section class="lp-clips" aria-label="Témoignages vidéo de gérants de salle">
     <div class="lp-v-grille">
-      <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, la plateforme : activer ou couper le son">
-        <span class="lp-v-tel">
-          <span class="lp-v-anneau" aria-hidden="true"></span>
-          <span class="lp-v-corps">
-            <span class="lp-v-ecran">
-              <video class="lp-v-el" src="video/ugc-karim.mp4" poster="video/ugc-karim.webp" muted loop playsinline preload="metadata"></video>
-              <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
-            </span>
-            <span class="lp-v-ilot" aria-hidden="true"></span>
-          </span>
-        </span>
-      </button>
       <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, son métier : activer ou couper le son">
         <span class="lp-v-tel">
           <span class="lp-v-anneau" aria-hidden="true"></span>
@@ -1326,6 +1321,18 @@
           <span class="lp-v-corps">
             <span class="lp-v-ecran">
               <video class="lp-v-el" src="video/ugc-gerant.mp4" poster="video/ugc-gerant.webp" muted loop playsinline preload="metadata"></video>
+              <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+            </span>
+            <span class="lp-v-ilot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
+      <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, la plateforme : activer ou couper le son">
+        <span class="lp-v-tel">
+          <span class="lp-v-anneau" aria-hidden="true"></span>
+          <span class="lp-v-corps">
+            <span class="lp-v-ecran">
+              <video class="lp-v-el" src="video/ugc-karim.mp4" poster="video/ugc-karim.webp" muted loop playsinline preload="metadata"></video>
               <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
             </span>
             <span class="lp-v-ilot" aria-hidden="true"></span>
@@ -1690,7 +1697,7 @@
         <a href="mailto:contact@monclubcombat.fr">contact@monclubcombat.fr</a>
       </nav>
     </div>
-    <p class="lp-pied-copie">© 2026 Mon Club Combat. Tous droits réservés.</p>
+    <p class="lp-pied-copie">© 2026 Mon Club Combat, une marque d’AD Digital Agency LLC. Tous droits réservés.</p>
   </div>
 </footer>
 
