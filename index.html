@@ -638,6 +638,65 @@
   /* la legende sous chaque telephone */
   .lp-clip-etiq{font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase}
 
+  /* ---------- les trois videos UGC dans les telephones (19/12/2026) ----------
+     memes dimensions que chez Squale : la grille fait 860 px au plus, chaque
+     telephone remplit sa colonne ; au-dessus de 1080 px elle suit la hauteur
+     de l'ecran pour tenir avec le heros. Clic : le son de ce telephone. */
+  .lp-v-grille{position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,1fr); align-items:center; gap:22px;
+    max-width:860px; margin-inline:auto; padding:0 var(--sq-gut); box-sizing:content-box}
+  .lp-v-grille::before{content:""; position:absolute; inset:-8% -8% -2%; z-index:-1; pointer-events:none; filter:blur(28px);
+    background:radial-gradient(52% 50% at 50% 54%, rgba(var(--sq-rgb),.30), rgba(var(--sq-rgb),.10) 55%, transparent 76%);
+    animation:lp-halo 7s ease-in-out infinite alternate}
+  .lp-v{position:relative; display:block; width:100%; padding:0; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .lp-v:nth-child(1){transform:translateY(24px) rotate(-3.5deg)}
+  .lp-v:nth-child(2){transform:translateY(-8px) scale(1.07); z-index:2}
+  .lp-v:nth-child(3){transform:translateY(24px) rotate(3.5deg)}
+  .lp-v:focus-visible{outline:2px solid var(--sq-core); outline-offset:8px; border-radius:42px}
+  .lp-v-tel{position:relative; display:block; will-change:transform; animation:lp-flotte 6.5s ease-in-out infinite}
+  .lp-v:nth-child(2) .lp-v-tel{animation-delay:-2.2s} .lp-v:nth-child(3) .lp-v-tel{animation-delay:-4.3s}
+  .lp-v-tel::before, .lp-v-tel::after{content:""; position:absolute; background:#262a31}
+  .lp-v-tel::before{left:-3px; top:18%; width:3px; height:6%; border-radius:2px 0 0 2px; box-shadow:0 34px 0 #262a31}
+  .lp-v-tel::after{right:-3px; top:27%; width:3px; height:10%; border-radius:0 2px 2px 0}
+  .lp-v-anneau{position:absolute; inset:-3px; border-radius:42px; overflow:hidden; background:rgba(200,30,50,.14)}
+  .lp-v-anneau::before{content:""; position:absolute; inset:-60%; animation:lp-tourne 6.5s linear infinite;
+    background:conic-gradient(from 0deg, rgba(236,22,46,0) 0deg, rgba(236,22,46,0) 205deg, rgba(236,22,46,.75) 275deg, #FF7A86 330deg, #A80E22 350deg, rgba(236,22,46,0) 360deg)}
+  .lp-v:nth-child(2) .lp-v-anneau::before{animation-delay:-2.2s} .lp-v:nth-child(3) .lp-v-anneau::before{animation-delay:-4.3s}
+  .lp-v-corps{position:relative; display:block; padding:8px; border-radius:39px; background:linear-gradient(150deg,#2b2f37 0%,#0d0f13 44%,#1b1e25 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 2.5px #06070a, 0 28px 50px -20px rgba(110,15,30,.55)}
+  .lp-v-ecran{position:relative; display:block; aspect-ratio:9 / 16; overflow:hidden; border-radius:31px; background:#05070a}
+  .lp-v-el{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover}
+  .lp-v-ecran::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 34%)}
+  .lp-v-ecran::before{content:""; position:absolute; left:50%; bottom:7px; z-index:2; width:34%; height:4px; border-radius:4px; background:rgba(255,255,255,.55); transform:translateX(-50%); pointer-events:none}
+  .lp-v-ilot{position:absolute; top:15px; left:50%; z-index:3; width:27%; height:18px; border-radius:99px; background:#000; transform:translateX(-50%); pointer-events:none}
+  .lp-v-son{position:absolute; right:10px; bottom:18px; z-index:3; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; color:#fff;
+    background:rgba(8,9,11,.66); border:1px solid rgba(255,255,255,.2); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); transition:background .2s var(--sq-ease)}
+  .lp-v:hover .lp-v-son{background:rgba(236,22,46,.75)}
+  .lp-v-son svg{width:17px; height:17px}
+  .lp-v .lp-v-on{display:none} .lp-v.est-son .lp-v-on{display:block} .lp-v.est-son .lp-v-off{display:none}
+  @media (min-width:1081px){
+    .lp-v-grille{max-width:clamp(400px, calc(122vh - 431.8px), 860px); gap:clamp(12px,1.6vw,22px)}
+  }
+  @media (max-width:680px){
+    .lp-v-grille{gap:10px}
+    .lp-v:nth-child(1){transform:translateY(14px) rotate(-2.5deg)}
+    .lp-v:nth-child(2){transform:translateY(-4px) scale(1.05)}
+    .lp-v:nth-child(3){transform:translateY(14px) rotate(2.5deg)}
+    .lp-v:focus-visible{border-radius:20px; outline-offset:5px}
+    .lp-v-tel::before{left:-2px; width:2px; box-shadow:0 18px 0 #262a31}
+    .lp-v-tel::after{right:-2px; width:2px}
+    .lp-v-anneau{inset:-2px; border-radius:18px}
+    .lp-v-corps{padding:3.5px; border-radius:16px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 1.5px #06070a, 0 16px 30px -14px rgba(110,15,30,.55)}
+    .lp-v-ecran{border-radius:12.5px}
+    .lp-v-ecran::before{bottom:3px; height:2px}
+    .lp-v-ilot{top:7px; height:7px}
+    .lp-v-son{width:22px; height:22px; right:5px; bottom:9px}
+    .lp-v-son svg{width:12px; height:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lp-v-grille::before, .lp-v-anneau::before{animation:none; display:none}
+    .lp-v-tel{animation:none}
+  }
+
   /* ---------- les quatre chiffres ---------- */
   .lp-chiffres-bande{padding:8px 0 72px}
   .lp-chiffres{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
@@ -1235,78 +1294,44 @@
     </div>
   </section>
 
-    <section class="lp-clips" aria-label="Ce que voit votre futur adhérent">
-    <div class="lp-clips-grid">
-      <div class="lp-clip">
-        <div class="lp-clip-cadre" aria-hidden="true">
-          <div class="lp-tel">
-            <span class="lp-tel-anneau"></span>
-            <div class="lp-tel-corps">
-              <div class="lp-tel-ecran">
-                <span class="lp-tel-ilot"></span>
-                <div class="lp-ecran lp-ecran-pub">
-                  <div class="lp-ec-poste"><span class="lp-ec-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0"/><path d="M13.888 9.662A2 2 0 0 0 17 8V5A2 2 0 1 0 13 5"/><path d="M9 5A2 2 0 1 0 5 5V10"/><path d="M9 7V4A2 2 0 1 1 13 4V7.268"/></svg></span><div><b>Votre salle</b><span>Sponsorisé</span></div></div>
-                  <img class="lp-ec-photo" src="photos/agence-heros.webp" alt="" width="1100" height="1650" loading="lazy" decoding="async">
-                  <div class="lp-ec-bouton">Réserver ma séance d’essai <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
-                  <div class="lp-ec-actions"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span class="lp-ec-marque"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg></span></div>
-                  <p class="lp-ec-legende"><b>Votre salle</b> Une séance d’essai à dix minutes de chez vous. Choisissez votre cours.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="lp-clip-cap">
-          <p class="lp-clip-etiq">La pub</p>
-        </div>
-      </div>
-      <div class="lp-clip">
-        <div class="lp-clip-cadre" aria-hidden="true">
-          <div class="lp-tel">
-            <span class="lp-tel-anneau"></span>
-            <div class="lp-tel-corps">
-              <div class="lp-tel-ecran">
-                <span class="lp-tel-ilot"></span>
-                <div class="lp-ecran lp-ecran-page">
-                  <div class="lp-ec-tete"><span class="lp-ec-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0"/><path d="M13.888 9.662A2 2 0 0 0 17 8V5A2 2 0 1 0 13 5"/><path d="M9 5A2 2 0 1 0 5 5V10"/><path d="M9 7V4A2 2 0 1 1 13 4V7.268"/></svg></span><div><b>Votre salle</b><span>Séance d’essai</span></div></div>
-                  <p class="lp-ec-titre">Choisissez votre cours</p>
-                  <ul class="lp-ec-cours">
-                    <li class="est-choisi"><div><b>Boxe anglaise</b><span>Jeudi · 19 h</span></div><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></li>
-                    <li><div><b>MMA</b><span>Mardi · 20 h</span></div><i></i></li>
-                    <li><div><b>JJB</b><span>Samedi · 10 h</span></div><i></i></li>
-                  </ul>
-                  <div class="lp-ec-champs"><span>Prénom</span><span>E-mail</span></div>
-                  <div class="lp-ec-bouton">Réserver ma séance d’essai</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="lp-clip-cap">
-          <p class="lp-clip-etiq">La réservation</p>
-        </div>
-      </div>
-      <div class="lp-clip">
-        <div class="lp-clip-cadre" aria-hidden="true">
-          <div class="lp-tel">
-            <span class="lp-tel-anneau"></span>
-            <div class="lp-tel-corps">
-              <div class="lp-tel-ecran">
-                <span class="lp-tel-ilot"></span>
-                <div class="lp-ecran lp-ecran-wa">
-                  <div class="lp-ec-tete"><span class="lp-ec-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0"/><path d="M13.888 9.662A2 2 0 0 0 17 8V5A2 2 0 1 0 13 5"/><path d="M9 5A2 2 0 1 0 5 5V10"/><path d="M9 7V4A2 2 0 1 1 13 4V7.268"/></svg></span><div><b>Votre salle</b><span class="lp-ec-wa-etat"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></i>WhatsApp · en ligne</span></div></div>
-                  <p class="lp-ec-jour">Aujourd’hui</p>
-                  <p class="lp-ec-bulle">Bonjour Karim, votre séance d’essai de boxe anglaise commence dans 1&nbsp;h, à 19&nbsp;h. Nous vous attendons.<span>18:00</span></p>
-                  <div class="lp-ec-rappel"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></i><div><b>Boxe anglaise</b><span>Jeudi · 19 h 00</span></div></div>
-                  <p class="lp-ec-bulle lp-ec-bulle-moi">Parfait, j’arrive&nbsp;!<span>18:02</span></p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="lp-clip-cap">
-          <p class="lp-clip-etiq">Le rappel</p>
-        </div>
-      </div>
+    <section class="lp-clips" aria-label="Témoignages vidéo de gérants de salle">
+    <div class="lp-v-grille">
+      <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, la plateforme : activer ou couper le son">
+        <span class="lp-v-tel">
+          <span class="lp-v-anneau" aria-hidden="true"></span>
+          <span class="lp-v-corps">
+            <span class="lp-v-ecran">
+              <video class="lp-v-el" src="video/ugc-karim.mp4" poster="video/ugc-karim.webp" muted loop playsinline preload="metadata"></video>
+              <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+            </span>
+            <span class="lp-v-ilot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
+      <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, son métier : activer ou couper le son">
+        <span class="lp-v-tel">
+          <span class="lp-v-anneau" aria-hidden="true"></span>
+          <span class="lp-v-corps">
+            <span class="lp-v-ecran">
+              <video class="lp-v-el" src="video/ugc-mathieu.mp4" poster="video/ugc-mathieu.webp" muted loop playsinline preload="metadata"></video>
+              <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+            </span>
+            <span class="lp-v-ilot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
+      <button class="lp-v" type="button" aria-pressed="false" aria-label="Témoignage vidéo d’un gérant de salle, ses 90 derniers jours : activer ou couper le son">
+        <span class="lp-v-tel">
+          <span class="lp-v-anneau" aria-hidden="true"></span>
+          <span class="lp-v-corps">
+            <span class="lp-v-ecran">
+              <video class="lp-v-el" src="video/ugc-gerant.mp4" poster="video/ugc-gerant.webp" muted loop playsinline preload="metadata"></video>
+              <span class="lp-v-son" aria-hidden="true"><svg class="lp-v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg><svg class="lp-v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
+            </span>
+            <span class="lp-v-ilot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -1645,7 +1670,7 @@
             <use href="#mcc-mot-mon" fill="#16160F"/><use href="#mcc-mot-combat" fill="var(--rouge-500)"/>
           </svg>
         </a>
-        <p class="lp-pied-zones">MMA · Boxe anglaise · Kickboxing · Muay Thaï · JJB · Grappling · Karaté · Judo · Lutte · Self-défense</p>
+        <p class="lp-pied-zones">États-Unis · France · Belgique · Suisse · Luxembourg</p>
       </div>
       <nav class="lp-pied-col" aria-label="Mon Club Combat">
         <p class="lp-pied-tete">Mon Club Combat</p>
@@ -1712,6 +1737,56 @@ window.MCC = { RDV_API: window.MCC_RDV_API || 'https://qhbutuhdmyajlgorbhxf.supa
   } else {
     blocs.forEach(function (el){ el.classList.add('in'); });
   }
+
+  /* ---------- les quatre chiffres montent jusqu'a leur valeur ----------
+     « +15 000 » part de « +0 » quand la bande arrive a l'ecran et monte en
+     1,6 s (ralentit a la fin). Sans IntersectionObserver ou en mouvement
+     reduit, la valeur reste ecrite telle quelle. */
+  var chiffres = document.querySelectorAll('.lp-chiffre-val');
+  if (!calme && 'IntersectionObserver' in window) {
+    var ecrit = function (n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+    var compteur = new IntersectionObserver(function (es){
+      es.forEach(function (e){
+        if (!e.isIntersecting) return;
+        compteur.unobserve(e.target);
+        var el = e.target, m = el.textContent.match(/^(\D*)(\d+(?:[\s\u00a0]\d{3})*)(.*)$/);
+        if (!m) return;
+        var avant = m[1], cible = parseInt(m[2].replace(/\D/g, ''), 10), apres = m[3], t0 = null;
+        var pas = function (t){
+          if (t0 === null) t0 = t;
+          var x = Math.min(1, (t - t0) / 1600), v = Math.round(cible * (1 - Math.pow(1 - x, 3)));
+          el.textContent = avant + ecrit(v) + apres;
+          if (x < 1) requestAnimationFrame(pas);
+        };
+        el.textContent = avant + '0' + apres;
+        requestAnimationFrame(pas);
+      });
+    }, { threshold: 0.4 });
+    chiffres.forEach(function (el){ compteur.observe(el); });
+  }
+
+  /* ---------- les videos des telephones ----------
+     Muettes, elles tournent en boucle quand elles sont a l'ecran. Un clic
+     met le son de ce telephone (en repartant du debut) et coupe les autres. */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.lp-v'));
+  clips.forEach(function (b){
+    var v = b.querySelector('video');
+    b.addEventListener('click', function (){
+      var met = v.muted;
+      clips.forEach(function (o){ var ov = o.querySelector('video'); ov.muted = true; o.classList.remove('est-son'); o.setAttribute('aria-pressed', 'false'); });
+      if (met) { v.muted = false; v.currentTime = 0; b.classList.add('est-son'); b.setAttribute('aria-pressed', 'true'); }
+      var p = v.play(); if (p && p.catch) p.catch(function (){});
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var lecture = new IntersectionObserver(function (es){
+      es.forEach(function (e){
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function (){}); } else v.pause();
+      });
+    }, { threshold: 0.2 });
+    clips.forEach(function (b){ lecture.observe(b.querySelector('video')); });
+  } else clips.forEach(function (b){ var p = b.querySelector('video').play(); if (p && p.catch) p.catch(function (){}); });
 
   /* ---------- les liens vers une question de la FAQ ----------
      « Comprendre en detail comment ca marche », « Voir qui fait quoi »,
